@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "greasydrumz",
+  "kind": "instrument",
+  "style": "drum-machine",
+  "family": "Synth",
+  "tags": ["analog", "sequencer", "percussion", "kits", "fm", "noise"],
+  "clap": ["instrument", "synthesizer", "drum", "drum-machine", "stereo"],
+  "vst3": "Instrument|Drum"
+}

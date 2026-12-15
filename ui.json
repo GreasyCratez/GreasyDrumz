@@ -1,0 +1,662 @@
+{
+  "kit": "amber",
+  "qlinkGroups": "columns",
+  "style": {
+    "background": "ff0c0b0a",
+    "accent": "ffe6a04a",
+    "text": "ffe8e0d2",
+    "muted": "ff968c7e"
+  },
+  "pages": [
+    {
+      "name": "KICK",
+      "controls": [
+        {
+          "param": "Kick Tune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Kick Snap",
+          "widget": "knob"
+        },
+        {
+          "param": "Kick Wave Shape",
+          "widget": "knob"
+        },
+        {
+          "param": "Kick Alloy",
+          "widget": "knob"
+        },
+        {
+          "param": "Kick Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Kick Drop",
+          "widget": "knob"
+        },
+        {
+          "param": "Kick Wave Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Kick Grain Colour",
+          "widget": "knob"
+        },
+        {
+          "param": "Kick Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Kick Click",
+          "widget": "knob"
+        },
+        {
+          "param": "Kick Wave Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Kick Grain Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Kick Pan Trim",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Kick Model",
+          "widget": "switch"
+        },
+        {
+          "param": "Kick Wave Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Kick Texture Mix",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "SNARE",
+      "controls": [
+        {
+          "param": "Snare Tune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Snare Snap",
+          "widget": "knob"
+        },
+        {
+          "param": "Snare Wave Shape",
+          "widget": "knob"
+        },
+        {
+          "param": "Snare Alloy",
+          "widget": "knob"
+        },
+        {
+          "param": "Snare Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Body",
+          "widget": "knob"
+        },
+        {
+          "param": "Snare Wave Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Snare Grain Colour",
+          "widget": "knob"
+        },
+        {
+          "param": "Snare Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Snare Noise",
+          "widget": "knob"
+        },
+        {
+          "param": "Snare Wave Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Grain Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Pan Trim",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Snare Model",
+          "widget": "switch"
+        },
+        {
+          "param": "Snare Wave Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Texture Mix",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "CLAP",
+      "controls": [
+        {
+          "param": "Clap Tune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Clap Spread",
+          "widget": "knob"
+        },
+        {
+          "param": "Clap Wave Shape",
+          "widget": "knob"
+        },
+        {
+          "param": "Clap Alloy",
+          "widget": "knob"
+        },
+        {
+          "param": "Clap Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Band",
+          "widget": "knob"
+        },
+        {
+          "param": "Clap Wave Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Clap Grain Colour",
+          "widget": "knob"
+        },
+        {
+          "param": "Clap Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Clap Tail",
+          "widget": "knob"
+        },
+        {
+          "param": "Clap Wave Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Grain Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Pan Trim",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Clap Model",
+          "widget": "switch"
+        },
+        {
+          "param": "Clap Wave Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Texture Mix",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "HAT",
+      "controls": [
+        {
+          "param": "Hat Tune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Hat Metal",
+          "widget": "knob"
+        },
+        {
+          "param": "Hat Wave Shape",
+          "widget": "knob"
+        },
+        {
+          "param": "Hat Alloy",
+          "widget": "knob"
+        },
+        {
+          "param": "Hat Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Hat Open",
+          "widget": "knob"
+        },
+        {
+          "param": "Hat Wave Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Hat Grain Colour",
+          "widget": "knob"
+        },
+        {
+          "param": "Hat Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Hat Chick",
+          "widget": "knob"
+        },
+        {
+          "param": "Hat Wave Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Hat Grain Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Hat Pan Trim",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Hat Model",
+          "widget": "switch"
+        },
+        {
+          "param": "Hat Wave Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Hat Texture Mix",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "TOM",
+      "controls": [
+        {
+          "param": "Tom Tune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Tom Bend",
+          "widget": "knob"
+        },
+        {
+          "param": "Tom Wave Shape",
+          "widget": "knob"
+        },
+        {
+          "param": "Tom Alloy",
+          "widget": "knob"
+        },
+        {
+          "param": "Tom Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom Attack",
+          "widget": "knob"
+        },
+        {
+          "param": "Tom Wave Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Tom Grain Colour",
+          "widget": "knob"
+        },
+        {
+          "param": "Tom Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Tom Colour",
+          "widget": "knob"
+        },
+        {
+          "param": "Tom Wave Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom Grain Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom Pan Trim",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Tom Model",
+          "widget": "switch"
+        },
+        {
+          "param": "Tom Wave Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom Texture Mix",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "RIDE",
+      "controls": [
+        {
+          "param": "Ride Tune",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Ride Wash",
+          "widget": "knob"
+        },
+        {
+          "param": "Ride Wave Shape",
+          "widget": "knob"
+        },
+        {
+          "param": "Ride Alloy",
+          "widget": "knob"
+        },
+        {
+          "param": "Ride Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Ride Bell",
+          "widget": "knob"
+        },
+        {
+          "param": "Ride Wave Pitch",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Ride Grain Colour",
+          "widget": "knob"
+        },
+        {
+          "param": "Ride Tone",
+          "widget": "knob"
+        },
+        {
+          "param": "Ride Size",
+          "widget": "knob"
+        },
+        {
+          "param": "Ride Wave Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Ride Grain Decay",
+          "widget": "fader"
+        },
+        {
+          "param": "Ride Pan Trim",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Ride Model",
+          "widget": "switch"
+        },
+        {
+          "param": "Ride Wave Mix",
+          "widget": "fader"
+        },
+        {
+          "param": "Ride Texture Mix",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "KIT",
+      "controls": [
+        {
+          "param": "Kick Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Kick Tune",
+          "widget": "fader"
+        },
+        {
+          "param": "Clap Tune",
+          "widget": "fader"
+        },
+        {
+          "param": "Tom Tune",
+          "widget": "fader"
+        },
+        {
+          "param": "Drive",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Hat Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Ride Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Comp",
+          "widget": "fader"
+        },
+        {
+          "param": "Snare Tune",
+          "widget": "fader"
+        },
+        {
+          "param": "Hat Tune",
+          "widget": "fader"
+        },
+        {
+          "param": "Ride Tune",
+          "widget": "fader"
+        },
+        {
+          "param": "Room",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "MIX",
+      "controls": [
+        {
+          "param": "Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Punch",
+          "widget": "knob"
+        },
+        {
+          "param": "Human",
+          "widget": "knob"
+        },
+        {
+          "param": "Key",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "Glue",
+          "widget": "knob"
+        },
+        {
+          "param": "Flam",
+          "widget": "knob"
+        },
+        {
+          "param": "Vel",
+          "widget": "knob"
+        },
+        {
+          "param": "Comp",
+          "widget": "knob"
+        },
+        {
+          "param": "Width",
+          "widget": "knob"
+        },
+        {
+          "param": "Drift",
+          "widget": "knob"
+        },
+        {
+          "param": "Pump",
+          "widget": "knob"
+        },
+        {
+          "param": "Room",
+          "widget": "knob"
+        },
+        {
+          "param": "Tilt",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Choke",
+          "widget": "switch"
+        },
+        {
+          "param": "Lim",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "GRID",
+      "controls": [
+        {
+          "param": "Swing",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "Length",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "Accent",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty",
+        {
+          "param": "Run",
+          "widget": "switch"
+        },
+        "empty",
+        "empty",
+        "empty"
+      ]
+    },
+    {
+      "name": "BENT",
+      "controls": [
+        {
+          "param": "Wobble",
+          "widget": "knob"
+        },
+        {
+          "param": "Dirt",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "Crush",
+          "widget": "knob"
+        },
+        {
+          "param": "Echo",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "Ring",
+          "widget": "knob"
+        },
+        {
+          "param": "Route",
+          "widget": "switch"
+        },
+        "empty",
+        "empty",
+        {
+          "param": "Slip",
+          "widget": "knob"
+        },
+        {
+          "param": "Bend",
+          "widget": "switch"
+        },
+        "empty",
+        "empty"
+      ]
+    }
+  ]
+}

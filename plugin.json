@@ -1,0 +1,17 @@
+{
+  "name": "GreasyDrumz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.3.1",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "Grmz",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/greasydrumz-arm32.so",
+  "file64": "VST/greasydrumz-arm64.so",
+  "description": "Six layered drum engines with per-voice filters, transient shapers and touch level faders. Includes 17 kits and a 16-step sequencer synced to the MPC transport.",
+  "author": "GreasyCratez",
+  "url": "https://greasy.wtf/cratez",
+  "license": "MIT"
+}
