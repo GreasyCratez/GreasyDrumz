@@ -495,7 +495,9 @@ private:
         static const float sub[4] = {0.62f, 0.18f, 0.05f, 0.48f};
         static const float drv[4] = {0.12f, 0.40f, 0.90f, 0.28f};
         const float dec = u100(p[kKDecay]);
-        const float dropK = lerpf(0.35f, 1.25f, u100(p[kKDrop]));
+        // Drop and Click reach true zero at 0 (0.3.2). The curves keep the factory
+        // values where they were: Drop 72 and Click 64 sound as they did in 0.3.1.
+        const float dropK = 1.25f * std::pow(u100(p[kKDrop]), 0.686f);
         v.baseInc = hz[model] * ratio / sr_;
         v.drop = oct[model] * dropK;
         v.amp = 1.0f; v.pEnv = 1.0f; v.click = 1.0f;
@@ -504,7 +506,7 @@ private:
         v.clickC = coef(lerpf(4.0f, 14.0f, u100(p[kKClick])), sr_);
         v.sub = sub[model];
         v.drive = drv[model];
-        v.noiseMix = clk[model] * lerpf(0.35f, 1.2f, u100(p[kKClick]));
+        v.noiseMix = clk[model] * 1.2f * std::pow(u100(p[kKClick]), 0.66f);
         v.fold = snapAdd + u100(p[kKSnap]);
         v.incs[2] = clampf(lerpf(1400.0f, 3200.0f, u100(p[kKTone])) / sr_, 0.0f, 0.45f);
         v.lp.setCutoff(lerpf(220.0f, 9000.0f, u100(p[kKTone])), sr_);
