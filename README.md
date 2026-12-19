@@ -1,5 +1,7 @@
 # GreasyDrumz
 
+![GreasyDrumz](docs/screenshots/greasydrumz.png)
+
 GreasyDrumz 0.3.2 is a six-part drum synthesizer for Akai MPC standalone. Each part combines a drum model, an FM oscillator and a noise-to-metal texture generator. Six voice editors, a kit mixer and a clocked pattern share one stereo bus.
 
 To hear the new engines, select **Glass Current** and start the MPC transport. Open **TOM** and turn **Wave mix** up to hear the pitched layer. Move **FM shape** from a round tone into a struck, metallic sound. On **SNARE**, turn **Grain mix** up and move **Alloy** from filtered noise toward ringing metal. Turn **Run** off on GRID to play individual hits from pads or keys.
