@@ -32,7 +32,7 @@ public:
         i.name = "GreasyDrumz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('G', 'r', 'm', 'z');
-        i.version = 301;
+        i.version = 303;
         i.isInstrument = true;
         i.numInputs = 0;
         i.numOutputs = 2;
