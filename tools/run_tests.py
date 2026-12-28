@@ -25,7 +25,14 @@ def main():
                                  "-I" + os.path.join(PROJ, "src"),
                                  "-I" + os.path.join(SDK, "framework"),
                                  os.path.join(PROJ, "tests", "dsp_test.cpp"), "-o", exe])
-    sys.exit(subprocess.call([exe]))
+    if subprocess.call([exe]):
+        sys.exit(1)
+    pad = exe.replace("dsp_test", "pad_test")
+    subprocess.check_call(cxx + ["-std=c++17", "-O2", "-I" + os.path.join(PROJ, "src"),
+                                 "-I" + os.path.join(SDK, "framework"),
+                                 os.path.join(PROJ, "tests", "pad_test.cpp"), "-o", pad])
+    env = dict(os.environ, MPC_PLUGIN_FOLDER=os.path.join(PROJ, "build"))
+    sys.exit(subprocess.call([pad], env=env))
 
 
 if __name__ == "__main__":

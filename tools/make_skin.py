@@ -500,6 +500,56 @@ def grid_page(table):
     return im, widgets
 
 
+def pad_tiles():
+    """PADS: six across, two down (a tile a sound), and Reset All under them: thirteen rectangles."""
+    tw = (W - 2 * 14 - 5 * GAP) // 6
+    out = [(14 + (n % 6) * (tw + GAP), BAY_Y + (n // 6) * 226, tw, 218) for n in range(12)]
+    out.append((W - 14 - tw * 2 - GAP, 534, tw * 2 + GAP, 80))
+    return out
+
+
+PAD_LANES = ["kick", "kick", "snare", "snare", "clap", "hat", "hat", "open", "tom", "tom", "ride", "ride"]
+
+
+def pads_page(table, H):
+    """The remap page. A tile lights while its sound waits for a pad; the taps go to a clear button on top."""
+    im = chassis("Pads")
+    d = ImageDraw.Draw(im)
+    choices = table["Learn"]["choices"]
+    count = len(choices)
+    name_font = font("BarlowSemiCondensed-SemiBold.ttf", 28)
+    children, assets, readouts = [], {"hit_area.png": Image.new("RGBA", (8, 8))}, []
+    for n, (x, y, w, h) in enumerate(pad_tiles()):
+        colour = LANE[PAD_LANES[n]] if n < 12 else AMBER
+        d.rounded_rectangle((x, y, x + w - 1, y + h - 1), radius=12, fill=BAY, outline=BAY_EDGE)
+        lit = Image.new("RGBA", (w, h))
+        ImageDraw.Draw(lit).rounded_rectangle((1, 1, w - 2, h - 2), radius=12, fill=AMBER + (55,), outline=AMBER + (255,), width=6)
+        image = "pad_lit.png" if n < 12 else "pad_lit_reset.png"
+        assets[image] = lit
+        if n < 12:
+            d.rectangle((x + 16, y + 14, x + w - 17, y + 18), fill=colour)
+            d.text((x + w / 2, y + 54), choices[n + 1], font=name_font, fill=colour, anchor="mm")
+            d.rounded_rectangle((x + 16, y + 96, x + w - 17, y + 190), radius=8, fill=INK, outline=BAY_EDGE)
+        else:
+            d.text((x + w / 2, y + h / 2), "RESET ALL", font=name_font, fill=BONE, anchor="mm")
+        remap = [("Data", H("Learn"))]
+        bounds = "%d %d %d %d" % (x, y, w, h)
+        children.append(entry("lit %d" % n, "Button", button_data(image, "hit_area.png", n + 1, count), bounds,
+                              "No", "Show", "Always", remap=remap))
+        if n < 12:
+            param = "Pad " + choices[n + 1]
+            children.append(entry(param, "Label", value_label(48.0), "%d %d %d %d" % (x + 18, y + 108, w - 36, 70),
+                                  "No", "Show", "Always", remap=[("Data", H(param))]))
+            readouts.append((param, x + w // 2, y + 143))
+        children.append(entry("tap %d" % n, "Button", button_data("hit_area.png", "hit_area.png", n + 1, count), bounds,
+                              "No", "Show", "Always", remap=remap))
+    d.text((24, 558), "Tap a sound, then hit a pad. The two swap.", font=font("BarlowSemiCondensed-SemiBold.ttf", 30),
+           fill=BONE, anchor="lm")
+    d.text((24, 596), "A = first pad bank, B = second. The wait ends after 10 seconds.",
+           font=font("BarlowSemiCondensed-Medium.ttf", 24), fill=MUTED, anchor="lm")
+    return im, children, assets, readouts
+
+
 def column_rect(widgets, pred, pad=5):
     boxes = [widget_box(w) for w in widgets if pred(w)]
     x0 = min(b[0] for b in boxes) - pad
@@ -832,6 +882,10 @@ def main():
     bent_bg.save(os.path.join(out, "bg_bent.png"))
     assets.update(bent_assets)
 
+    pbg, pchildren, passets, preadouts = pads_page(table, H)
+    pbg.save(os.path.join(out, "bg_pads.png"))
+    assets.update(passets)
+
     for fn, im in assets.items():
         im.save(os.path.join(out, fn))
 
@@ -850,6 +904,11 @@ def main():
     tabs.append(obj(("version", 1), ("tabName", "BENT"), ("fnKeyIndex", len(order)), ("fnKeySubIndex", 0),
                     ("componentDefinition", component_definition([], bchildren, "ff0c0b0a", bg_image="bg_bent.png")),
                     ("qlinkBoundsData", brects)))
+    # PADS is the second page of MIX: no room for another tab.
+    mix = order.index("MIX")
+    tabs.append(obj(("version", 1), ("tabName", "PADS"), ("fnKeyIndex", mix), ("fnKeySubIndex", 1),
+                    ("componentDefinition", component_definition([], pchildren, "ff0c0b0a", bg_image="bg_pads.png")),
+                    ("qlinkBoundsData", [])))
     local["knob overlay"] = overlay_component("KnobOverlay", knob_overlay_data(False), "ff141210")
     local["bipolar overlay"] = overlay_component("KnobOverlay", knob_overlay_data(True), "ff141210")
     local["menu overlay"] = overlay_component("MenuOverlay", menu_overlay_data(), "ff141210")
@@ -880,6 +939,8 @@ def main():
         maps.append(obj(("Tab", i + 1), ("SubTab", 1), ("Bank Direction", "Column"), ("Q-Links", qmap(col_of[name], index))))
     maps.append(obj(("Tab", len(order)+1), ("SubTab", 1), ("Bank Direction", "Column"),
                     ("Q-Links", qmap(bent_spec.qlink_columns(bent_spec.SPEC), index))))
+    maps.append(obj(("Tab", order.index("MIX") + 1), ("SubTab", 2), ("Bank Direction", "Column"),
+                    ("Q-Links", qmap([], index))))
     # Existing Program-mode assignments stay available irrespective of the current editor.
     program = qmap([[part+" "+control for control in ("Tune","Decay","Tone","Level")]
                     for part in ("Kick","Snare","Clap")] + [["Level","Drive","Comp","Room"]],index)
@@ -904,6 +965,11 @@ def main():
             x, y, w, h = [int(v) for v in rect.split()]
             d.rounded_rectangle([x, y, x + w, y + h], radius=8, outline=AMBER + (210,), width=2)
         framed.convert("RGB").save(os.path.join(preview, "GreasyDrumz - BENT.png"))
+        pads = pbg.convert("RGBA")
+        for param, cx, cy in preadouts:
+            ImageDraw.Draw(pads).text((cx, cy), table[param]["display"], font=font("BarlowSemiCondensed-SemiBold.ttf", 40),
+                                      fill=BONE, anchor="mm")
+        pads.convert("RGB").save(os.path.join(preview, "GreasyDrumz - PADS.png"))
         shots = os.path.join(PROJ, "docs", "screenshots")
         os.makedirs(shots, exist_ok=True)
         paint(all_widgets["KICK"][0], all_widgets["KICK"][1], assets, table, False).save(os.path.join(shots, "greasydrumz.png"))

@@ -2,7 +2,7 @@
 
 ![GreasyDrumz](docs/screenshots/greasydrumz.png)
 
-GreasyDrumz 0.3.3 is a six-part drum synthesizer for Akai MPC standalone. Each part combines a drum model, an FM oscillator and a noise-to-metal texture generator. Six voice editors, a kit mixer and a clocked pattern share one stereo bus.
+GreasyDrumz 0.4.0 is a six-part drum synthesizer for Akai MPC standalone. Each part combines a drum model, an FM oscillator and a noise-to-metal texture generator. Six voice editors, a kit mixer and a clocked pattern share one stereo bus.
 
 To hear the new engines, select **Glass Current** and start the MPC transport. Open **TOM** and turn **Wave mix** up to hear the pitched layer. Move **FM shape** from a round tone into a struck, metallic sound. On **SNARE**, turn **Grain mix** up and move **Alloy** from filtered noise toward ringing metal. Turn **Run** off on GRID to play individual hits from pads or keys.
 
@@ -27,6 +27,8 @@ Black keys are the harder variants of the same voice: C# a clickier kick, D# a s
 Press play on the MPC and the pattern runs with the song. Swing, length (4–16 steps) and the accent row are on the GRID page. Run turns the pattern off without clearing it. Choke (MIX) stops the open hat when a closed hat lands on the same step.
 
 ## Pages
+
+**PADS** (second page of MIX) remaps the pads: tap a sound, then hit a pad, and the two swap. **Reset All** restores the layout above. The map is saved with the project and in `pads.dat`; it changes incoming MIDI only, not the pattern.
 
 The KICK, SNARE, CLAP, HAT, TOM and RIDE pages each edit one part. The first four columns are vertical Q-Link banks, read from top to bottom.
 
@@ -63,12 +65,13 @@ The MPC must run **MPC OS 3.10.1 or later**. Turn on external plugins: **Prefere
 
 ## Verification and scope
 
-Both MPC ARM builds passed the SDK validator. Offline checks covered voice isolation, all three filter modes, transient attack and tail gain, level changes during ringing hits, all 17 programs and preset reporting. A fresh native instance restored all 252 values from a 0.2.0 state chunk. All ten Windows editor pages rendered. Automated drags and filter-mode taps exercised every drum editor. Versions 0.3.1 (MPC OS 3.10.1.12, 2026-12-14) and 0.3.2 (MPC OS 3.11.0.12, 2026-12-17) were tested on an MPC Key 61. 0.3.3 only adds the Sounds mode tile and Track Edit icon to 0.3.2 and has not been on an MPC itself.
+Both MPC ARM builds passed the SDK validator. Offline checks covered voice isolation, all three filter modes, transient attack and tail gain, level changes during ringing hits, all 17 programs and preset reporting. A fresh native instance restored all 252 values from a 0.2.0 state chunk. All ten Windows editor pages rendered. Automated drags and filter-mode taps exercised every drum editor. Versions 0.3.1 (MPC OS 3.10.1.12, 2026-12-14) and 0.3.2 (MPC OS 3.11.0.12, 2026-12-17) were tested on an MPC Key 61. 0.3.3 only added the Sounds mode tile and Track Edit icon to 0.3.2. Version 0.4.0 (MPC OS 3.11.0.12, 2026-12-28) was tested on an MPC Key 61.
 
 The sequencer follows the host transport and produces audio through the stereo output. It has no MIDI output, sample importer, per-voice audio outputs or on-screen playhead.
 
 ## Changes
 
+- 0.4.0: PADS page to remap pads.
 - 0.3.3: Sounds mode tile and Track Edit icon added. Sound, parameters and Q-Links unchanged.
 - 0.3.1: centred default pans, MIXER tab (pan and level for every drum, master width and level).
 - 0.3.2: Kick Click and Kick Drop now reach zero, so Click 0 + Snap 0 gives a kick with no pop. Factory kits sound the same; saved settings near 0 are softer than before.

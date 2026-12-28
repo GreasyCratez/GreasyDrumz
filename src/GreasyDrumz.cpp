@@ -10,15 +10,22 @@
 // Keys, every octave: C kick, D snare, E clap, F closed hat, G open hat, A tom, B ride.
 // Black keys are the harder variants (click, sidestick, tight hat, high tom, bell).
 //
+// PADS page: tap a sound, hit a pad, and the two swap (gc_padmap.h). Only incoming MIDI is translated; the pattern
+// is not. The map is saved in the project and in pads.dat.
+//
 // Parameter 0 is the master level. The host nudges it on load; it only changes gain.
 
 #include "mpc_plugin.h"
 #include "drum_engine.h"
 #include "drum_programs.h"
 #include "gc_preset_report.h"
+#include "gc_padmap.h"
+#include "mpc_resources.h"
 
+#include <atomic>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 #include <vector>
 
 using namespace gdz;
@@ -26,13 +33,18 @@ using namespace gdz;
 class GreasyDrumz : public mpc::Plugin
 {
 public:
+    // The sounds the pads play: one a semitone (mapNote), as built on A01..A12. Appended after the sound parameters.
+    static constexpr int kSounds = 12;
+    static constexpr int kLearn = kNumParams;                   // 0 Off, 1..12 waiting for a pad, 13 Reset All
+    static constexpr int kPad0 = kLearn + 1;                    // read-outs: the pad that plays each sound
+
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
         i.name = "GreasyDrumz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('G', 'r', 'm', 'z');
-        i.version = 303;
+        i.version = 4000;
         i.isInstrument = true;
         i.numInputs = 0;
         i.numOutputs = 2;
@@ -178,6 +190,27 @@ public:
 
         if (numParams() != kNumParams) mpc::log("GreasyDrumz: parameter count mismatch");
 
+        static const char* sounds[kSounds] = {"Kick", "Click Kick", "Snare", "Side Stick", "Clap", "Closed Hat",
+                                              "Tight Hat", "Open Hat", "High Tom", "Tom", "Bell", "Ride"};
+        std::vector<std::string> waits{"Off"};
+        for (const char* s : sounds) waits.push_back(s);
+        waits.push_back("Reset All");
+        auto learn = choiceParam("learn", "Learn", waits, 0);
+        learn.automatable = false;
+        addParam(learn);
+        int first[kSounds];
+        for (int s = 0; s < kSounds; ++s)
+        {
+            first[s] = 36 + s;
+            char id[16], name[32];
+            std::snprintf(id, sizeof id, "pad%d", s);
+            std::snprintf(name, sizeof name, "Pad %s", sounds[s]);
+            auto readout = intParam(id, name, 0, gc::PadMap::kNone, first[s], "");
+            readout.automatable = false;
+            addParam(readout);
+        }
+        pads_.start(mpc::detail::computePluginFolder(), first, kSounds);
+
         for (int i = 0; i < kNumPrograms; ++i)
         {
             float v[kNumParams];
@@ -189,6 +222,7 @@ public:
 
     void prepare(double sampleRate, int) override
     {
+        rate_ = sampleRate > 0.0 ? sampleRate : 44100.0;
         engine_.prepare(sampleRate);
         pull();
         engine_.reset(plain_);
@@ -196,6 +230,7 @@ public:
 
     void reset() override
     {
+        cancel_.store(true, std::memory_order_release);      // a loaded project does not come back still waiting
         pull();
         engine_.reset(plain_);
     }
@@ -203,6 +238,7 @@ public:
     void process(mpc::ProcessContext& ctx) override
     {
         pull();
+        updatePads(ctx.numFrames);
         int samples[128], notes[128], vels[128];
         const int nMidi = ctx.numMidiEvents < 128 ? ctx.numMidiEvents : 128;
         for (int i = 0; i < nMidi; ++i)
@@ -210,20 +246,84 @@ public:
             const mpc::MidiEvent& ev = ctx.midi[i];
             samples[i] = ev.sampleOffset;
             if (ev.isAllNotesOff()) { notes[i] = -1; vels[i] = 0; }
-            else if (ev.isNoteOn()) { notes[i] = ev.note(); vels[i] = ev.velocity(); }
-            else { notes[i] = ev.note(); vels[i] = 0; }
+            else if (ev.isNoteOn())
+            {
+                if (waiting_ > 0) { pads_.learn(waiting_ - 1, ev.note() & 127); stopLearning(); }
+                notes[i] = pads_.translate(ev.note()); vels[i] = ev.velocity();
+            }
+            else { notes[i] = pads_.translate(ev.note()); vels[i] = 0; }     // note off, poly pressure
         }
         const bool playing = ctx.transport.valid && ctx.transport.playing;
         const double bpm = (ctx.transport.tempoValid && ctx.transport.bpm > 0.0) ? ctx.transport.bpm : 120.0;
         const double ppq = ctx.transport.ppqValid ? ctx.transport.ppqPos : 0.0;
         engine_.process(ctx.outputs[0], ctx.outputs[1], ctx.numFrames, plain_,
                         samples, notes, vels, nMidi, playing, bpm, ppq);
+        for (int s = 0; s < kSounds; ++s) turn(kPad0 + s, padShown(s));
+    }
+
+    void saveExtraState(std::vector<uint8_t>& out) override { pads_.save(out); }
+    void loadExtraState(const uint8_t* data, size_t size) override { pads_.load(data, size); }
+
+    bool formatValue(int index, float value, std::string& out) override
+    {
+        if (index < kPad0 || index >= kPad0 + kSounds) return false;
+        const int n = static_cast<int>(std::lround(value));
+        char b[16];
+        if (n >= gc::PadMap::kNone) out = "None";
+        else
+        {
+            if (n >= 36 && n < 100) std::snprintf(b, sizeof b, "%c%02d", 'A' + (n - 36) / 16, 1 + (n - 36) % 16);
+            else std::snprintf(b, sizeof b, "Note %d", n);
+            out = b;
+        }
+        return true;
+    }
+
+    // Host's thread, before the SDK handles a state load: a project without pad state means "as built".
+    void before(VstInt32 opcode, VstIntPtr value, const void* ptr)
+    {
+        if (opcode != effSetChunk || ptr == nullptr || value < 12 || std::memcmp(ptr, "MPCP", 4) != 0) return;
+        pads_.clear();
+        set(kLearn, 0.0f);
     }
 
 private:
     Engine engine_;
     float def_[kNumParams] {};
     float plain_[kNumParams] {};
+    gc::PadMap pads_;
+    std::atomic<bool> cancel_ { false };
+    double rate_ = 44100.0;
+    int waiting_ = 0, learnLeft_ = 0;              // audio thread
+
+    void turn(int i, int value)
+    {
+        if (static_cast<int>(std::lround(get(i))) == value) return;
+        set(i, static_cast<float>(value));
+        notifyHostParameterChanged(i);
+    }
+    void stopLearning() { turn(kLearn, 0); waiting_ = 0; }
+    void updatePads(int frames)
+    {
+        if (cancel_.exchange(false, std::memory_order_acq_rel)) stopLearning();
+        const int learn = static_cast<int>(std::lround(get(kLearn)));
+        if (learn > kSounds) { pads_.reset(); stopLearning(); }
+        else if (learn != waiting_) { waiting_ = learn; learnLeft_ = static_cast<int>(10.0 * rate_); }
+        else if (waiting_ > 0 && (learnLeft_ -= frames) <= 0) stopLearning();
+    }
+    // padOf() names the as-built pad or a chosen one. After swaps with a repeat pad (A13 up) a sound can sit only
+    // there, so look for any note that still plays it before saying None.
+    int padShown(int sound) const
+    {
+        const int pad = pads_.padOf(sound);
+        if (pad < gc::PadMap::kNone) return pad;
+        for (int k = 0; k < 128; ++k)
+        {
+            const int note = (36 + k) % 128;
+            if (pads_.translate(note) % kSounds == sound) return note;
+        }
+        return gc::PadMap::kNone;
+    }
 
     void addF(const char* id, const char* name, float mn, float mx, int idx, const char* unit, int decimals)
     {
@@ -240,4 +340,22 @@ private:
     }
 };
 
-GC_PLUGIN_ENTRY(GreasyDrumz)
+// GC_PLUGIN_ENTRY's entry, plus before() ahead of the SDK's dispatcher.
+namespace {
+VstIntPtr drumzDispatcher(AEffect* e, VstInt32 opcode, VstInt32 index, VstIntPtr value, void* ptr, float opt)
+{
+    if (e != nullptr && e->object != nullptr)
+        static_cast<GreasyDrumz*>(static_cast<mpc::Plugin*>(e->object))->before(opcode, value, ptr);
+    return gc::PresetReporting<GreasyDrumz>::dispatcher(e, opcode, index, value, ptr, opt);
+}
+}  // namespace
+
+extern "C" MPC_EXPORT AEffect* VSTPluginMain(audioMasterCallback host)
+{
+    AEffect* e = gc::PresetReporting<GreasyDrumz>::create(host);
+    if (e != nullptr) e->dispatcher = &drumzDispatcher;
+    return e;
+}
+#if defined(__APPLE__)
+extern "C" MPC_EXPORT AEffect* main_macho(audioMasterCallback host) { return VSTPluginMain(host); }
+#endif
