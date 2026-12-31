@@ -2,7 +2,7 @@
 
 ![GreasyDrumz](docs/screenshots/greasydrumz.png)
 
-GreasyDrumz 0.4.0 is a six-part drum synthesizer for Akai MPC standalone. Each part combines a drum model, an FM oscillator and a noise-to-metal texture generator. Six voice editors, a kit mixer and a clocked pattern share one stereo bus.
+GreasyDrumz 0.4.1 is a six-part drum synthesizer for Akai MPC standalone. Each part combines a drum model, an FM oscillator and a noise-to-metal texture generator. Six voice editors, a kit mixer and a clocked pattern share one stereo bus.
 
 To hear the new engines, select **Glass Current** and start the MPC transport. Open **TOM** and turn **Wave mix** up to hear the pitched layer. Move **FM shape** from a round tone into a struck, metallic sound. On **SNARE**, turn **Grain mix** up and move **Alloy** from filtered noise toward ringing metal. Turn **Run** off on GRID to play individual hits from pads or keys.
 
@@ -71,6 +71,7 @@ The sequencer follows the host transport and produces audio through the stereo o
 
 ## Changes
 
+- 0.4.1: factory preset volumes evened out, so this plugin matches the other GreasyCratez instruments. Saved projects keep their volume. Tested on the MPC Key 61 (MPC OS 3.11.0.12).
 - 0.4.0: PADS page to remap pads.
 - 0.3.3: Sounds mode tile and Track Edit icon added. Sound, parameters and Q-Links unchanged.
 - 0.3.1: centred default pans, MIXER tab (pan and level for every drum, master width and level).

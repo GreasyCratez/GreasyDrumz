@@ -16,6 +16,7 @@
 // Parameter 0 is the master level. The host nudges it on load; it only changes gain.
 
 #include "mpc_plugin.h"
+#include "gc_levels.h"
 #include "drum_engine.h"
 #include "drum_programs.h"
 #include "gc_preset_report.h"
@@ -44,7 +45,7 @@ public:
         i.name = "GreasyDrumz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('G', 'r', 'm', 'z');
-        i.version = 4000;
+        i.version = 4010;
         i.isInstrument = true;
         i.numInputs = 0;
         i.numOutputs = 2;
@@ -216,7 +217,7 @@ public:
             float v[kNumParams];
             writeProgram(i, v);
             std::vector<float> plain(v, v + kNumParams);
-            addProgram(programDef(i).name, plain);
+            addProgram(programDef(i).name, gclev::level(programDef(i).name, plain));
         }
     }
 
